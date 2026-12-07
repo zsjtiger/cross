@@ -4,14 +4,16 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useSiteModals } from "@/components/layout/SiteModalContext";
+import { useSiteContent } from "@/data/i18n";
 
 export function PreFooterCta() {
   const { openConsultModal } = useSiteModals();
+  const { ui } = useSiteContent();
 
   return (
     <section
       className="mx-auto max-w-[1380px] px-4 sm:px-6"
-      aria-label="预约产品演示"
+      aria-label={ui.preFooter.primaryBtn}
     >
       <div
         className="relative overflow-hidden rounded-[24px] px-6 py-14 text-center text-white md:rounded-[32px] md:py-16 shadow-[0_22px_54px_rgba(9,60,72,0.22)]"
@@ -30,22 +32,22 @@ export function PreFooterCta() {
 
         <div className="relative z-10 mx-auto max-w-[760px]">
           <p className="text-[13px] font-semibold tracking-[0.14em] text-[#9ff3ea] uppercase">
-            携手合作，共创未来
+            {ui.preFooter.eyebrow}
           </p>
           <h2 className="mt-3 text-[28px] font-bold leading-snug tracking-[-0.02em] text-white sm:text-[38px]">
-            让有临床价值的好药不被埋没，让优秀的药企更卓越
+            {ui.preFooter.heading}
           </h2>
-          <p className="mx-auto mt-3 max-w-[580px] text-[15px] leading-[1.75] text-white/88">
-            欢迎预约踏雪科技产品顾问，现场体验卓盈 Zoyine CRM 与 CrossNow AI 智能体套件在高合规药企中的实战能力。
+          <p className="mx-auto mt-3 max-w-[600px] text-[15px] leading-[1.75] text-white/88">
+            {ui.preFooter.desc}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <button
               type="button"
-              onClick={() => openConsultModal("产品演示与商业化咨询")}
+              onClick={() => openConsultModal()}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0a2335] px-8 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_rgba(10,35,53,0.34)] transition-all hover:-translate-y-0.5 hover:bg-[#102a43] cursor-pointer"
             >
-              <span>预约产品演示</span>
+              <span>{ui.preFooter.primaryBtn}</span>
               <ArrowUpRight className="h-4 w-4 text-[#19c8b8]" />
             </button>
 
@@ -53,7 +55,7 @@ export function PreFooterCta() {
               href="/contact"
               className="inline-flex h-12 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-8 text-[14.5px] font-semibold text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/20"
             >
-              <span>联系我们</span>
+              <span>{ui.preFooter.secondaryBtn}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>

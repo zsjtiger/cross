@@ -2,23 +2,26 @@
 
 import React, { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { ZOYINE_ROLE_WORKBENCHES } from "@/data/site-content";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 export function ZhuoyingRoleTabs() {
-  const [selectedId, setSelectedId] = useState(ZOYINE_ROLE_WORKBENCHES[0].id);
+  const { content, ui } = useSiteContent();
+  const [selectedId, setSelectedId] = useState(
+    content.zoyineWorkbenches[0].id
+  );
   const active =
-    ZOYINE_ROLE_WORKBENCHES.find((r) => r.id === selectedId) ??
-    ZOYINE_ROLE_WORKBENCHES[0];
+    content.zoyineWorkbenches.find((r) => r.id === selectedId) ??
+    content.zoyineWorkbenches[0];
 
   return (
     <div className="mt-8">
       <div
         className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6"
         role="tablist"
-        aria-label="卓盈 CRM 六大角色工作台"
+        aria-label="Zoyine CRM Role Workbenches"
       >
-        {ZOYINE_ROLE_WORKBENCHES.map((role) => {
+        {content.zoyineWorkbenches.map((role) => {
           const isSelected = role.id === active.id;
           return (
             <button
@@ -44,7 +47,7 @@ export function ZhuoyingRoleTabs() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#dde8f3] pb-5 md:flex-row md:items-center">
           <div>
             <span className="inline-block rounded-full bg-[#eaf4f3] px-3 py-1 text-[12px] font-semibold text-[#0a6f66]">
-              角色专属工作台
+              {ui.zhuoyingPage.roleBadge}
             </span>
             <h3 className="mt-2 text-[22px] font-bold text-[#102a43]">
               {active.role}
@@ -52,7 +55,7 @@ export function ZhuoyingRoleTabs() {
             <p className="mt-1 text-[14.5px] text-[#4a6280]">{active.tagline}</p>
           </div>
           <span className="text-[13px] font-semibold text-[#0a6f66]">
-            支持 PC 桌面端 · 移动端双端同步
+            {ui.zhuoyingPage.roleSyncText}
           </span>
         </div>
 

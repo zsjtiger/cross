@@ -2,25 +2,27 @@
 
 import React, { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import {
-  FEATURED_RESOURCE,
-  NEWS_LIST,
-  RESOURCE_CARDS,
-} from "@/data/site-content";
 import { useSiteModals } from "@/components/layout/SiteModalContext";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES = ["全部资源", "行业白皮书", "产品手册", "实战指南", "技术架构", "云上部署"];
-
 export function ResourcesExplorer() {
-  const [selectedCat, setSelectedCat] = useState("全部资源");
+  const { content, ui } = useSiteContent();
+  const [selectedIdx, setSelectedIdx] = useState(0);
   const { openArticleModal } = useSiteModals();
 
-  const allResources = [FEATURED_RESOURCE, ...RESOURCE_CARDS];
+  const allResources = [content.featuredResource, ...content.resourceCards];
+  const categories = [
+    ui.resourcesPage.allCategory,
+    content.featuredResource.category,
+    ...Array.from(new Set(content.resourceCards.map((r) => r.category))),
+  ];
+
+  const activeCategory = categories[selectedIdx] ?? ui.resourcesPage.allCategory;
   const filtered =
-    selectedCat === "全部资源"
+    selectedIdx === 0
       ? allResources
-      : allResources.filter((item) => item.category === selectedCat);
+      : allResources.filter((item) => item.category === activeCategory);
 
   return (
     <div className="space-y-12">
@@ -30,21 +32,21 @@ export function ResourcesExplorer() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-                LIBRARY & MONOGRAPHS
+                {ui.resourcesPage.libEyebrow}
               </p>
               <h2 className="mt-2 text-[28px] font-bold text-[#102a43] sm:text-[34px]">
-                精选白皮书与方案手册
+                {ui.resourcesPage.libTitle}
               </h2>
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => {
-                const active = selectedCat === cat;
+              {categories.map((cat, idx) => {
+                const active = idx === selectedIdx;
                 return (
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setSelectedCat(cat)}
+                    onClick={() => setSelectedIdx(idx)}
                     className={cn(
                       "rounded-full px-4 py-2 text-[13px] font-semibold transition-all cursor-pointer",
                       active
@@ -80,12 +82,12 @@ export function ResourcesExplorer() {
 
                 <div className="mt-6 flex items-center justify-between border-t border-[#e3ecf5] pt-4">
                   <span className="text-[12.5px] font-semibold text-[#0a6f66]">
-                    查阅要点详情
+                    {ui.resourcesPage.readDetails}
                   </span>
                   <button
                     type="button"
                     onClick={() => openArticleModal(item)}
-                    aria-label={`阅读 ${item.title}`}
+                    aria-label={item.title}
                     className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d4e2f0] bg-white text-[#0a6f66] transition-all group-hover:bg-[#0a6f66] group-hover:text-white cursor-pointer"
                   >
                     <ArrowUpRight className="h-4 w-4" />
@@ -104,14 +106,14 @@ export function ResourcesExplorer() {
       >
         <div className="mx-auto max-w-[1200px]">
           <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-            NEWS & RELEASES
+            {ui.resourcesPage.newsEyebrow}
           </p>
           <h2 className="mt-2 text-[28px] font-bold text-[#102a43] sm:text-[34px]">
-            月度迭代与官方动态
+            {ui.resourcesPage.newsTitle}
           </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {NEWS_LIST.map((news) => (
+            {content.newsList.map((news) => (
               <article
                 key={news.id}
                 className="flex flex-col justify-between rounded-[20px] border border-[#e3ecf5] bg-white p-6 shadow-[0_8px_24px_rgba(23,60,110,0.05)]"
@@ -139,7 +141,7 @@ export function ResourcesExplorer() {
                     onClick={() => openArticleModal(news)}
                     className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0a6f66] underline underline-offset-4 cursor-pointer"
                   >
-                    <span>阅读全文要点</span>
+                    <span>{ui.resourcesPage.readFull}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </div>

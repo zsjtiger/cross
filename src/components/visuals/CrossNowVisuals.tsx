@@ -1,4 +1,5 @@
 import React from "react";
+import type { Lang } from "@/components/layout/LanguageContext";
 
 export type HeroArtworkVariant = "ai-platform" | "zhuoying-crm" | "agent-era";
 export type CaseStudyVariant =
@@ -50,7 +51,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
             </linearGradient>
           </defs>
 
-          {/* Sweeping layered optical planes on right */}
           <path
             d="M840 540C915 365 1030 190 1215 65C1305 5 1390 -20 1460 -10V540H840Z"
             fill="url(#zcrm-plane-1)"
@@ -59,7 +59,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
             d="M965 540C1025 390 1125 235 1295 115C1365 65 1425 45 1470 50V540H965Z"
             fill="url(#zcrm-plane-2)"
           />
-          {/* Frosted precision arcs */}
           <path
             d="M720 515C890 420 1035 280 1170 110C1255 4 1345 -35 1435 -40"
             stroke="url(#zcrm-ribbon)"
@@ -71,7 +70,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
             strokeOpacity="0.24"
             strokeWidth="1.5"
           />
-          {/* Translucent glass cards floating subtly on right */}
           <rect
             x="1040"
             y="108"
@@ -143,7 +141,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
             </linearGradient>
           </defs>
 
-          {/* Twin interlocking optical glass rings representing A2A agent synergy */}
           <circle
             cx="1090"
             cy="245"
@@ -162,13 +159,7 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
             stroke="url(#agent-ring-b)"
             strokeWidth="20"
           />
-          <circle
-            cx="1158"
-            cy="270"
-            r="16"
-            fill="#ffffff"
-            fillOpacity="0.88"
-          />
+          <circle cx="1158" cy="270" r="16" fill="#ffffff" fillOpacity="0.88" />
           <circle
             cx="1158"
             cy="270"
@@ -195,7 +186,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
     );
   }
 
-  // Default: "ai-platform" — inspired directly by Veeva's sculptural sweeping glass ribbon hero
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -241,7 +231,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
           </linearGradient>
         </defs>
 
-        {/* Three sculptural optical glass ribbons on right third */}
         <path
           d="M930 540C975 340 1075 135 1275 -30H1365C1175 150 1085 350 1045 540H930Z"
           fill="url(#hero-ribbon-1)"
@@ -254,7 +243,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
           d="M1195 540C1235 370 1320 190 1480 40V185C1375 300 1315 415 1290 540H1195Z"
           fill="url(#hero-ribbon-3)"
         />
-        {/* Crisp glass highlight edge lines */}
         <path
           d="M930 540C975 340 1075 135 1275 -30"
           stroke="#ffffff"
@@ -268,7 +256,6 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
           strokeWidth="1.25"
         />
       </svg>
-      {/* Left readability scrim */}
       <div
         className="absolute inset-0"
         style={{
@@ -280,8 +267,30 @@ export function HeroArtwork({ variant }: { variant: HeroArtworkVariant }) {
   );
 }
 
-export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
+export function CaseStudyVisual({
+  variant,
+  lang = "zh",
+}: {
+  variant: CaseStudyVariant;
+  lang?: Lang;
+}) {
+  const isEn = lang === "en";
+
   if (variant === "oncology-access") {
+    const stages = isEn
+      ? [
+          { x: 24, step: "01", title: "Pre-Access", sub: "Target & tiering", h: 150, accent: "#19c8b8" },
+          { x: 136, step: "02", title: "Dossier", sub: "Material prep", h: 128, accent: "#0fa396" },
+          { x: 248, step: "03", title: "Ramp-Up", sub: "Committee track", h: 110, accent: "#2f7fe0" },
+          { x: 360, step: "04", title: "Growth", sub: "Share retention", h: 96, accent: "#d98040" },
+        ]
+      : [
+          { x: 24, step: "01", title: "准入前", sub: "立项与名单分级", h: 150, accent: "#19c8b8" },
+          { x: 136, step: "02", title: "进院准备", sub: "药事材料齐套", h: 128, accent: "#0fa396" },
+          { x: 248, step: "03", title: "上量阶段", sub: "提单审核决议", h: 110, accent: "#2f7fe0" },
+          { x: 360, step: "04", title: "持续增长", sub: "安全运营复盘", h: 96, accent: "#d98040" },
+        ];
+
     return (
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#0b474a] via-[#0d3548] to-[#122b3e] p-6">
         <div
@@ -294,23 +303,16 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
           xmlns="http://www.w3.org/2000/svg"
           className="relative h-full w-full"
           role="img"
-          aria-label="高临床价值管线准入闭环示意"
+          aria-label="Hospital Access Funnel Diagram"
         >
-          {/* 4-Stage Horizontal Pipeline Architecture */}
           <text x="20" y="26" fill="#19c8b8" fontSize="11" fontWeight="600" letterSpacing="1.6">
-            ACCESS PIPELINE · 准入全流程漏斗
+            {isEn ? "ACCESS PIPELINE · HOSPITAL LISTING FUNNEL" : "ACCESS PIPELINE · 准入全流程漏斗"}
           </text>
           <line x1="20" y1="42" x2="460" y2="42" stroke="#ffffff" strokeOpacity="0.14" />
 
-          {/* Connecting horizontal path */}
           <path d="M84 148H396" stroke="#19c8b8" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="4 4" />
 
-          {[
-            { x: 24, step: "01", title: "准入前", sub: "立项与名单分级", h: 150, accent: "#19c8b8" },
-            { x: 136, step: "02", title: "进院准备", sub: "药事材料齐套", h: 128, accent: "#0fa396" },
-            { x: 248, step: "03", title: "上量阶段", sub: "提单审核决议", h: 110, accent: "#2f7fe0" },
-            { x: 360, step: "04", title: "持续增长", sub: "安全运营复盘", h: 96, accent: "#d98040" },
-          ].map((col) => (
+          {stages.map((col) => (
             <g key={col.step}>
               <rect
                 x={col.x}
@@ -335,10 +337,10 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
               <text x={col.x + 28} y={110} textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">
                 {col.step}
               </text>
-              <text x={col.x + 12} y={142} fill="#ffffff" fontSize="13" fontWeight="700">
+              <text x={col.x + 12} y={142} fill="#ffffff" fontSize="12.5" fontWeight="700">
                 {col.title}
               </text>
-              <text x={col.x + 12} y={162} fill="#cbe4e8" fontSize="10">
+              <text x={col.x + 12} y={162} fill="#cbe4e8" fontSize="9.5">
                 {col.sub}
               </text>
               <rect
@@ -361,20 +363,34 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
             </g>
           ))}
 
-          {/* Bottom Dual-Front Track */}
           <rect x="24" y="264" width="210" height="52" rx="12" fill="#0fa396" fillOpacity="0.18" stroke="#19c8b8" strokeOpacity="0.35" />
-          <text x="40" y="286" fill="#19c8b8" fontSize="11" fontWeight="700">进攻线 · 新增准入</text>
-          <text x="40" y="303" fill="#e2f4f2" fontSize="10">精准选院 · 多部门协同提效</text>
+          <text x="40" y="286" fill="#19c8b8" fontSize="11" fontWeight="700">
+            {isEn ? "Offense · New Access" : "进攻线 · 新增准入"}
+          </text>
+          <text x="40" y="303" fill="#e2f4f2" fontSize="10">
+            {isEn ? "Targeted listing & cross-team speed" : "精准选院 · 多部门协同提效"}
+          </text>
 
           <rect x="246" y="264" width="210" height="52" rx="12" fill="#2f7fe0" fillOpacity="0.16" stroke="#2f7fe0" strokeOpacity="0.35" />
-          <text x="262" y="286" fill="#88beff" fontSize="11" fontWeight="700">防守线 · 存量保全</text>
-          <text x="262" y="303" fill="#e2eefb" fontSize="10">学术经营留痕 · 稳固临床份额</text>
+          <text x="262" y="286" fill="#88beff" fontSize="11" fontWeight="700">
+            {isEn ? "Defense · Retention" : "防守线 · 存量保全"}
+          </text>
+          <text x="262" y="303" fill="#e2eefb" fontSize="10">
+            {isEn ? "Audit-logged scientific engagement" : "学术经营留痕 · 稳固临床份额"}
+          </text>
         </svg>
       </div>
     );
   }
 
   if (variant === "commercial-crm") {
+    const portals = isEn
+      ? ["WeCom", "DingTalk", "Feishu", "Enterprise SSO"]
+      : ["企业微信", "钉钉集成", "飞书门户", "企业统一认证"];
+    const mods = isEn
+      ? ["Call Logs", "Territories", "Events", "BI Cockpit"]
+      : ["合规拜访管理", "辖区与指标", "智能会议与学术", "BI 洞察大屏"];
+
     return (
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#0c2c3d] via-[#0b4352] to-[#095454] p-6">
         <div
@@ -387,15 +403,14 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
           xmlns="http://www.w3.org/2000/svg"
           className="relative h-full w-full"
           role="img"
-          aria-label="卓盈 AI CRM 多端融合架构示意"
+          aria-label="Zoyine AI CRM Architecture Diagram"
         >
           <text x="20" y="26" fill="#19c8b8" fontSize="11" fontWeight="600" letterSpacing="1.6">
-            ZOYINE CRM · 6大角色 · 12大核心域
+            {isEn ? "ZOYINE CRM · 6 WORKBENCHES · 12 DOMAINS" : "ZOYINE CRM · 6大角色 · 12大核心域"}
           </text>
           <line x1="20" y1="42" x2="460" y2="42" stroke="#ffffff" strokeOpacity="0.14" />
 
-          {/* Left Portals Column */}
-          {["企业微信", "钉钉集成", "飞书门户", "企业统一认证"].map((portal, i) => (
+          {portals.map((portal, i) => (
             <g key={portal}>
               <rect
                 x="24"
@@ -409,7 +424,7 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
                 strokeOpacity="0.18"
               />
               <circle cx="42" cy={88 + i * 54} r="5" fill="#19c8b8" />
-              <text x="56" y={92 + i * 54} fill="#ffffff" fontSize="11.5" fontWeight="600">
+              <text x="54" y={92 + i * 54} fill="#ffffff" fontSize="11" fontWeight="600">
                 {portal}
               </text>
               <path
@@ -421,7 +436,6 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
             </g>
           ))}
 
-          {/* Center Core Hub */}
           <rect
             x="198"
             y="84"
@@ -437,23 +451,22 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
           <text x="266" y="122" textAnchor="middle" fill="#19c8b8" fontSize="11" fontWeight="700">
             AI CORE
           </text>
-          <text x="266" y="148" textAnchor="middle" fill="#ffffff" fontSize="15" fontWeight="800">
-            卓盈 Zoyine
+          <text x="266" y="148" textAnchor="middle" fill="#ffffff" fontSize="14.5" fontWeight="800">
+            {isEn ? "Zoyine CRM" : "卓盈 Zoyine"}
           </text>
           <text x="266" y="172" textAnchor="middle" fill="#d9f2ef" fontSize="10.5">
-            AI 助手 · 小夏驱动
+            {isEn ? "Copilot 'XiaoXia'" : "AI 助手 · 小夏驱动"}
           </text>
           <rect x="220" y="194" width="92" height="22" rx="11" fill="#ffffff" fillOpacity="0.14" />
           <text x="266" y="209" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="600">
-            500+ 开放 API
+            {isEn ? "500+ Open APIs" : "500+ 开放 API"}
           </text>
           <rect x="220" y="222" width="92" height="22" rx="11" fill="#2f7fe0" fillOpacity="0.28" />
           <text x="266" y="237" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="600">
-            100+ MCP 工具
+            {isEn ? "100+ MCP Tools" : "100+ MCP 工具"}
           </text>
 
-          {/* Right Outcome Pills */}
-          {["合规拜访管理", "辖区与指标", "智能会议与学术", "BI 洞察大屏"].map((mod, i) => (
+          {mods.map((mod, i) => (
             <g key={mod}>
               <path
                 d={`M334 168 C355 168 355 ${88 + i * 54} 374 ${88 + i * 54}`}
@@ -478,10 +491,11 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
             </g>
           ))}
 
-          {/* Bottom bar */}
           <rect x="24" y="282" width="436" height="36" rx="10" fill="#ffffff" fillOpacity="0.06" stroke="#ffffff" strokeOpacity="0.14" />
           <text x="242" y="304" textAnchor="middle" fill="#cbe4e8" fontSize="11">
-            覆盖普药 · 肿瘤 · 罕见病等多类医药商业化管理场景
+            {isEn
+              ? "Built for primary care, oncology & rare disease workflows"
+              : "覆盖普药 · 肿瘤 · 罕见病等多类医药商业化管理场景"}
           </text>
         </svg>
       </div>
@@ -489,6 +503,32 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
   }
 
   if (variant === "sfe-masterdata") {
+    const assets = isEn
+      ? [
+          { x: 24, title: "Hospital Master", sub: "Tiers & potential" },
+          { x: 172, title: "HCP Profiles", sub: "Segmentation & tags" },
+          { x: 320, title: "Territories", sub: "Dynamic alignment" },
+        ]
+      : [
+          { x: 24, title: "医院主数据", sub: "等级 · 潜力评估" },
+          { x: 172, title: "HCP 医生档案", sub: "分级 · 学术标签" },
+          { x: 320, title: "辖区与指标", sub: "多角色动态映射" },
+        ];
+
+    const bars = isEn
+      ? [
+          { y: 206, w: 300, label: "Target Hospital Reach", color: "#19c8b8" },
+          { y: 234, w: 235, label: "Compliant Calls & Events", color: "#0fa396" },
+          { y: 262, w: 172, label: "Formulary Submissions", color: "#2f7fe0" },
+          { y: 290, w: 128, label: "Sell-Out Volume Loop", color: "#d98040" },
+        ]
+      : [
+          { y: 206, w: 300, label: "目标医院盘点覆盖", color: "#19c8b8" },
+          { y: 234, w: 235, label: "合规拜访与会议触达", color: "#0fa396" },
+          { y: 262, w: 172, label: "进院准入审批推进", color: "#2f7fe0" },
+          { y: 290, w: 128, label: "销量增量与回款闭环", color: "#d98040" },
+        ];
+
     return (
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#095454] via-[#0c3f52] to-[#11314f] p-6">
         <svg
@@ -497,39 +537,30 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
           xmlns="http://www.w3.org/2000/svg"
           className="relative h-full w-full"
           role="img"
-          aria-label="主数据治理与 SFE 漏斗分析示意"
+          aria-label="Master Data and SFE Funnel Diagram"
         >
           <text x="20" y="26" fill="#19c8b8" fontSize="11" fontWeight="600" letterSpacing="1.6">
-            MASTER DATA & SFE · 主数据与商业智能
+            {isEn ? "MASTER DATA & SFE · COMMERCIAL INTELLIGENCE" : "MASTER DATA & SFE · 主数据与商业智能"}
           </text>
           <line x1="20" y1="42" x2="460" y2="42" stroke="#ffffff" strokeOpacity="0.14" />
 
-          {/* Top 3 Unified Asset Cards */}
-          {[
-            { x: 24, title: "医院主数据", sub: "等级 · 潜力评估" },
-            { x: 172, title: "HCP 医生档案", sub: "分级 · 学术标签" },
-            { x: 320, title: "辖区与指标", sub: "多角色动态映射" },
-          ].map((card) => (
+          {assets.map((card) => (
             <g key={card.title}>
               <rect x={card.x} y="66" width="136" height="72" rx="14" fill="#ffffff" fillOpacity="0.07" stroke="#ffffff" strokeOpacity="0.18" />
-              <text x={card.x + 16} y="96" fill="#ffffff" fontSize="13" fontWeight="700">{card.title}</text>
+              <text x={card.x + 16} y="96" fill="#ffffff" fontSize="12.5" fontWeight="700">{card.title}</text>
               <text x={card.x + 16} y="118" fill="#a8d8d4" fontSize="10.5">{card.sub}</text>
             </g>
           ))}
 
-          {/* Clean Analytics Matrix Visualization */}
           <rect x="24" y="158" width="432" height="156" rx="16" fill="#ffffff" fillOpacity="0.05" stroke="#ffffff" strokeOpacity="0.14" />
-          <text x="44" y="186" fill="#ffffff" fontSize="12" fontWeight="700">区域潜力 × 商业化执行漏斗</text>
-          {[
-            { y: 206, w: 300, label: "目标医院盘点覆盖", color: "#19c8b8" },
-            { y: 234, w: 235, label: "合规拜访与会议触达", color: "#0fa396" },
-            { y: 262, w: 172, label: "进院准入审批推进", color: "#2f7fe0" },
-            { y: 290, w: 128, label: "销量增量与回款闭环", color: "#d98040" },
-          ].map((row) => (
+          <text x="44" y="186" fill="#ffffff" fontSize="12" fontWeight="700">
+            {isEn ? "Regional Potential × Commercial Execution Funnel" : "区域潜力 × 商业化执行漏斗"}
+          </text>
+          {bars.map((row) => (
             <g key={row.label}>
-              <text x="44" y={row.y + 4} fill="#cde3ee" fontSize="10.5">{row.label}</text>
-              <rect x="180" y={row.y - 7} width="250" height="12" rx="6" fill="#ffffff" fillOpacity="0.09" />
-              <rect x="180" y={row.y - 7} width={row.w * 0.72} height="12" rx="6" fill={row.color} />
+              <text x="44" y={row.y + 4} fill="#cde3ee" fontSize="10">{row.label}</text>
+              <rect x="186" y={row.y - 7} width="244" height="12" rx="6" fill="#ffffff" fillOpacity="0.09" />
+              <rect x="186" y={row.y - 7} width={row.w * 0.72} height="12" rx="6" fill={row.color} />
             </g>
           ))}
         </svg>
@@ -537,7 +568,6 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
     );
   }
 
-  // medical-agent
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#0a4a4e] via-[#095454] to-[#0d2d45] p-6">
       <div
@@ -550,40 +580,52 @@ export function CaseStudyVisual({ variant }: { variant: CaseStudyVariant }) {
         xmlns="http://www.w3.org/2000/svg"
         className="relative h-full w-full"
         role="img"
-        aria-label="双智能体合规协同示意"
+        aria-label="Dual-Agent Collaboration Diagram"
       >
         <text x="20" y="26" fill="#19c8b8" fontSize="11" fontWeight="600" letterSpacing="1.6">
-          AGENT-TO-AGENT · 合规授权智能触达
+          {isEn ? "AGENT-TO-AGENT · AUTHORIZED OUTREACH" : "AGENT-TO-AGENT · 合规授权智能触达"}
         </text>
         <line x1="20" y1="42" x2="460" y2="42" stroke="#ffffff" strokeOpacity="0.14" />
 
-        {/* Left Node: Enterprise Side */}
         <rect x="24" y="88" width="154" height="148" rx="18" fill="#ffffff" fillOpacity="0.08" stroke="#19c8b8" strokeOpacity="0.45" />
         <circle cx="101" cy="126" r="20" fill="#19c8b8" fillOpacity="0.22" stroke="#19c8b8" strokeOpacity="0.8" />
         <text x="101" y="131" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">EA</text>
-        <text x="101" y="170" textAnchor="middle" fill="#ffffff" fontSize="13.5" fontWeight="700">企业智能体</text>
-        <text x="101" y="192" textAnchor="middle" fill="#cce7e4" fontSize="10.5">代表协同与监督</text>
-        <text x="101" y="210" textAnchor="middle" fill="#8ee3da" fontSize="10">医学循证内容检索</text>
+        <text x="101" y="170" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+          {isEn ? "Enterprise Agent" : "企业智能体"}
+        </text>
+        <text x="101" y="192" textAnchor="middle" fill="#cce7e4" fontSize="10">
+          {isEn ? "Rep supervision" : "代表协同与监督"}
+        </text>
+        <text x="101" y="210" textAnchor="middle" fill="#8ee3da" fontSize="10">
+          {isEn ? "Medical brief prep" : "医学循证内容检索"}
+        </text>
 
-        {/* Center A2A Bridge */}
         <path d="M178 148H302" stroke="#19c8b8" strokeWidth="2" />
         <path d="M178 176H302" stroke="#2f7fe0" strokeWidth="2" strokeDasharray="5 4" />
         <rect x="204" y="142" width="72" height="40" rx="20" fill="#0c2c3d" stroke="#19c8b8" strokeWidth="1.5" />
         <text x="240" y="160" textAnchor="middle" fill="#19c8b8" fontSize="10" fontWeight="800">A2A</text>
-        <text x="240" y="174" textAnchor="middle" fill="#ffffff" fontSize="9.5">合规授权</text>
+        <text x="240" y="174" textAnchor="middle" fill="#ffffff" fontSize="9.5">
+          {isEn ? "Authorized" : "合规授权"}
+        </text>
 
-        {/* Right Node: HCP Side */}
         <rect x="302" y="88" width="154" height="148" rx="18" fill="#2f7fe0" fillOpacity="0.14" stroke="#6eb2ff" strokeOpacity="0.45" />
         <circle cx="379" cy="126" r="20" fill="#2f7fe0" fillOpacity="0.26" stroke="#8ec2ff" strokeOpacity="0.85" />
         <text x="379" y="131" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">HCP</text>
-        <text x="379" y="170" textAnchor="middle" fill="#ffffff" fontSize="13.5" fontWeight="700">医生智能体</text>
-        <text x="379" y="192" textAnchor="middle" fill="#dbeaff" fontSize="10.5">医学专业侧交互</text>
-        <text x="379" y="210" textAnchor="middle" fill="#9bc7ff" fontSize="10">个性化临床问答</text>
+        <text x="379" y="170" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+          {isEn ? "HCP Agent" : "医生智能体"}
+        </text>
+        <text x="379" y="192" textAnchor="middle" fill="#dbeaff" fontSize="10">
+          {isEn ? "Clinical interaction" : "医学专业侧交互"}
+        </text>
+        <text x="379" y="210" textAnchor="middle" fill="#9bc7ff" fontSize="10">
+          {isEn ? "Tailored evidence Q&A" : "个性化临床问答"}
+        </text>
 
-        {/* Bottom Governance Bar */}
         <rect x="24" y="264" width="432" height="48" rx="14" fill="#ffffff" fillOpacity="0.06" stroke="#ffffff" strokeOpacity="0.14" />
-        <text x="240" y="292" textAnchor="middle" fill="#d9f2ef" fontSize="11">
-          回归学术本源 · 在高合规授权前提下实现药企与医生侧智能连接
+        <text x="240" y="292" textAnchor="middle" fill="#d9f2ef" fontSize="10.5">
+          {isEn
+            ? "Scientific engagement connected safely under explicit authorization"
+            : "回归学术本源 · 在高合规授权前提下实现药企与医生侧智能连接"}
         </text>
       </svg>
     </div>
@@ -616,15 +658,10 @@ export function ResourcePrismVisual() {
           </linearGradient>
         </defs>
 
-        {/* Ambient halo */}
         <circle cx="122" cy="88" r="68" fill="#19c8b8" fillOpacity="0.22" />
-
-        {/* Faceted 3D Crystal Prism */}
         <polygon points="120,16 48,122 120,148" fill="url(#prism-face-l)" stroke="#ffffff" strokeOpacity="0.65" strokeWidth="1" />
         <polygon points="120,16 192,122 120,148" fill="url(#prism-face-r)" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1" />
         <polygon points="48,122 120,148 192,122 120,164" fill="url(#prism-face-b)" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1" />
-
-        {/* Subtle warm amber refraction edge */}
         <line x1="120" y1="16" x2="158" y2="135" stroke="#d98040" strokeOpacity="0.55" strokeWidth="1.5" />
         <line x1="120" y1="16" x2="120" y2="148" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.5" />
       </svg>

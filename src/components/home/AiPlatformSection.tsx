@@ -3,18 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import {
-  AI_EVOLUTION_STAGES,
-  AI_KPI_STRIP,
-  AI_PLATFORM_CARDS,
-} from "@/data/site-content";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 export function AiPlatformSection() {
-  const [activeStageId, setActiveStageId] = useState(AI_EVOLUTION_STAGES[2].id);
+  const { content, ui } = useSiteContent();
+  const [activeStageId, setActiveStageId] = useState(
+    content.aiStages[2].id
+  );
   const currentStage =
-    AI_EVOLUTION_STAGES.find((s) => s.id === activeStageId) ??
-    AI_EVOLUTION_STAGES[2];
+    content.aiStages.find((s) => s.id === activeStageId) ??
+    content.aiStages[2];
 
   return (
     <section
@@ -39,22 +38,22 @@ export function AiPlatformSection() {
           {/* Section Header */}
           <div className="text-center">
             <p className="text-[13px] font-semibold tracking-[0.14em] text-[#19c8b8] uppercase">
-              CrossNow AI
+              {ui.aiSection.eyebrow}
             </p>
             <h2
               id="ai-platform-heading"
               className="mt-2 text-[28px] font-bold tracking-[-0.02em] text-white sm:text-[38px]"
             >
-              面向生命科学的行业级 AI 与智能体套件
+              {ui.aiSection.heading}
             </h2>
-            <p className="mx-auto mt-3 max-w-[680px] text-[15px] leading-[1.75] text-[#c7e4e2]">
-              从商业化数据沉淀出发，以 AI 辅助与多智能体协同提升医学循证与商业化执行效能。
+            <p className="mx-auto mt-3 max-w-[700px] text-[15px] leading-[1.75] text-[#c7e4e2]">
+              {ui.aiSection.subheading}
             </p>
           </div>
 
           {/* 4-Column Translucent Glass Cards */}
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {AI_PLATFORM_CARDS.map((card) => (
+            {content.aiCards.map((card) => (
               <Link
                 key={card.id}
                 href={card.href}
@@ -77,24 +76,24 @@ export function AiPlatformSection() {
             ))}
           </div>
 
-          {/* Interactive 3-Stage AI Evolution Switcher (from CrossNow Home) */}
+          {/* Interactive 3-Stage AI Evolution Switcher */}
           <div className="mt-10 rounded-2xl border border-white/15 bg-[#072633]/65 p-5 sm:p-7">
             <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 lg:flex-row lg:items-center">
               <div>
                 <span className="text-[12px] font-semibold tracking-wider text-[#19c8b8] uppercase">
-                  演进路径 · FROM SAAS TO AGENT
+                  {ui.aiSection.evolutionEyebrow}
                 </span>
                 <h3 className="mt-1 text-[20px] font-bold text-white">
-                  从 SaaS 数字化底座迈向 AI to Agent 双智能体协同
+                  {ui.aiSection.evolutionHeading}
                 </h3>
               </div>
 
               <div
                 className="flex flex-wrap gap-2"
                 role="tablist"
-                aria-label="AI 演进三阶段切换"
+                aria-label="AI Evolution Stages"
               >
-                {AI_EVOLUTION_STAGES.map((stage) => {
+                {content.aiStages.map((stage) => {
                   const selected = stage.id === currentStage.id;
                   return (
                     <button
@@ -110,7 +109,7 @@ export function AiPlatformSection() {
                           : "border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white"
                       )}
                     >
-                      {stage.stageTag}：{stage.title}
+                      {stage.stageTag}: {stage.title}
                     </button>
                   );
                 })}
@@ -160,15 +159,15 @@ export function AiPlatformSection() {
           {/* Bottom 3-Column KPI Strip */}
           <div className="mt-12 border-t border-white/12 pt-10 text-center">
             <p className="text-[17px] font-semibold text-[#cdeae7]">
-              回归学术本源，重塑药企与医生的深度连接价值
+              {ui.aiSection.kpiLead}
             </p>
             <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
-              {AI_KPI_STRIP.map((kpi) => (
+              {content.aiKpis.map((kpi) => (
                 <div key={kpi.value} className="px-4">
                   <p className="text-[52px] font-light tracking-[-0.03em] text-white sm:text-[60px] leading-none">
                     {kpi.value}
                   </p>
-                  <p className="mx-auto mt-3 max-w-[280px] text-[13.5px] leading-[1.7] text-[#bddad7]">
+                  <p className="mx-auto mt-3 max-w-[300px] text-[13.5px] leading-[1.7] text-[#bddad7]">
                     {kpi.label}
                   </p>
                 </div>

@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "./LanguageContext";
 
 interface CrossNowLogoProps {
   variant?: "dark" | "light";
@@ -10,6 +13,7 @@ export function CrossNowLogo({
   variant = "dark",
   className,
 }: CrossNowLogoProps) {
+  const { isEn } = useLanguage();
   const isLight = variant === "light";
 
   return (
@@ -39,22 +43,35 @@ export function CrossNowLogo({
       </svg>
 
       <span className="inline-flex items-baseline gap-1.5 leading-none">
+        {!isEn && (
+          <span
+            className={cn(
+              "text-[18px] font-bold tracking-tight",
+              isLight ? "text-white" : "text-[#102a43]"
+            )}
+          >
+            踏雪科技
+          </span>
+        )}
         <span
           className={cn(
-            "text-[18px] font-bold tracking-tight",
-            isLight ? "text-white" : "text-[#102a43]"
-          )}
-        >
-          踏雪科技
-        </span>
-        <span
-          className={cn(
-            "text-[17px] font-semibold italic tracking-tight",
+            "italic tracking-tight",
+            isEn ? "text-[20px] font-bold" : "text-[17px] font-semibold",
             isLight ? "text-[#19c8b8]" : "text-[#0a6f66]"
           )}
         >
           CrossNow
         </span>
+        {isEn && (
+          <span
+            className={cn(
+              "hidden sm:inline text-[11px] font-semibold tracking-wider uppercase",
+              isLight ? "text-white/70" : "text-[#526e90]"
+            )}
+          >
+            Life Sciences
+          </span>
+        )}
       </span>
     </span>
   );

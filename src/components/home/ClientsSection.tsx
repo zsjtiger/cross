@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { VERIFIED_CLIENTS, type PharmaClient } from "@/data/site-content";
+import { type PharmaClient } from "@/data/site-content";
+import { useSiteContent } from "@/data/i18n";
 
 function ClientCard({ client }: { client: PharmaClient }) {
   return (
@@ -20,8 +23,9 @@ function ClientCard({ client }: { client: PharmaClient }) {
 }
 
 export function ClientsSection() {
-  const rowOne = VERIFIED_CLIENTS.slice(0, 6);
-  const rowTwo = VERIFIED_CLIENTS.slice(5);
+  const { content, ui } = useSiteContent();
+  const rowOne = content.clients.slice(0, 6);
+  const rowTwo = content.clients.slice(5);
 
   return (
     <section
@@ -33,13 +37,13 @@ export function ClientsSection() {
         <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-5 px-6 md:flex-row md:items-end md:px-10">
           <div>
             <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-              合作客户
+              {ui.clientsSection.eyebrow}
             </p>
             <h2
               id="clients-heading"
               className="mt-2 text-[28px] font-bold tracking-[-0.02em] text-[#102a43] sm:text-[38px]"
             >
-              与领先药企同行
+              {ui.clientsSection.heading}
             </h2>
           </div>
 
@@ -47,7 +51,7 @@ export function ClientsSection() {
             href="/customers"
             className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-[#d4e2f0] bg-white px-7 text-[14px] font-semibold text-[#102a43] transition-all hover:border-[#0fa396] hover:text-[#0a6f66]"
           >
-            <span>查看合作药企名录</span>
+            <span>{ui.clientsSection.cta}</span>
             <ArrowUpRight className="h-4 w-4 text-[#0fa396]" />
           </Link>
         </div>
@@ -89,7 +93,6 @@ export function ClientsSection() {
             </div>
           </div>
 
-          {/* Left/Right Soft Edge Masks */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-white to-transparent"

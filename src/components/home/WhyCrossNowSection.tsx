@@ -9,18 +9,16 @@ import {
   Cpu,
   ShieldCheck,
 } from "lucide-react";
-import {
-  PRACTICE_PILLARS,
-  VALUE_PILLARS,
-  WHY_STATS_SLIDES,
-} from "@/data/site-content";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 const PILLAR_ICONS = [Target, Stethoscope, Cpu, ShieldCheck];
 
 export function WhyCrossNowSection() {
   const [statSlideIdx, setStatSlideIdx] = useState(0);
-  const currentStats = WHY_STATS_SLIDES[statSlideIdx];
+  const { content, ui } = useSiteContent();
+
+  const currentStats = content.whyStatsSlides[statSlideIdx];
 
   return (
     <section
@@ -33,22 +31,22 @@ export function WhyCrossNowSection() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-                为什么选择踏雪科技
+                {ui.whySection.eyebrow}
               </p>
               <h2
                 id="why-crossnow-heading"
                 className="mt-2.5 text-[28px] font-bold leading-[1.32] tracking-[-0.02em] text-[#102a43] sm:text-[36px]"
               >
-                聚焦高临床价值管线，提升医学与商业化执行效能
+                {ui.whySection.heading}
               </h2>
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a6280]">
-                踏雪科技（CrossNow）由行业资深从业者创办，用 AI CRM 与智能体套件串联医学循证与商业化执行；自 2023 年 9 月首款产品发布并持续每月迭代至今，已在高合规要求的药企场景中不断打磨。
+                {ui.whySection.desc}
               </p>
               <Link
                 href="/about"
                 className="mt-7 inline-flex h-12 items-center gap-2 rounded-full border border-[#d4e2f0] bg-white px-7 text-[14px] font-semibold text-[#102a43] transition-all hover:border-[#0fa396] hover:text-[#0a6f66]"
               >
-                <span>了解更多</span>
+                <span>{ui.whySection.learnMore}</span>
                 <ArrowUpRight className="h-4 w-4 text-[#0fa396]" />
               </Link>
             </div>
@@ -61,11 +59,11 @@ export function WhyCrossNowSection() {
                     key={stat.value + stat.suffix}
                     className="border-b border-[#e3ecf5] pb-5 last:border-b-0 sm:nth-[3]:border-b-0 sm:nth-[4]:border-b-0 sm:nth-[3]:pb-0 sm:nth-[4]:pb-0"
                   >
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-[42px] font-bold tracking-[-0.03em] text-[#0a6f66] leading-none sm:text-[48px]">
+                    <div className="flex flex-wrap items-baseline gap-1.5">
+                      <span className="text-[38px] font-bold tracking-[-0.03em] text-[#0a6f66] leading-none sm:text-[44px]">
                         {stat.value}
                       </span>
-                      <span className="text-[16px] font-semibold text-[#0fa396]">
+                      <span className="text-[15px] font-semibold text-[#0fa396]">
                         {stat.suffix}
                       </span>
                     </div>
@@ -77,12 +75,12 @@ export function WhyCrossNowSection() {
               </div>
 
               <div className="mt-4 flex items-center justify-end gap-2">
-                {WHY_STATS_SLIDES.map((_, idx) => (
+                {content.whyStatsSlides.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setStatSlideIdx(idx)}
-                    aria-label={`查看第 ${idx + 1} 组核心数据`}
+                    aria-label={`KPI Slide ${idx + 1}`}
                     className={cn(
                       "h-2.5 rounded-full transition-all cursor-pointer",
                       idx === statSlideIdx
@@ -95,9 +93,9 @@ export function WhyCrossNowSection() {
             </div>
           </div>
 
-          {/* Sub-block B: 4-Column Value Pillars with top 2px hairline rule */}
+          {/* Sub-block B: 4-Column Value Pillars */}
           <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUE_PILLARS.map((pillar, idx) => {
+            {content.valuePillars.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
                 <div
@@ -118,28 +116,28 @@ export function WhyCrossNowSection() {
             })}
           </div>
 
-          {/* Sub-block C: Embedded Dark Rounded Sub-Banner (关于业务实践) */}
+          {/* Sub-block C: Inset Dark Sub-Banner */}
           <div className="mt-14 rounded-[24px] bg-[#095454] p-7 text-white md:rounded-[28px] md:p-11">
             <div className="flex flex-col items-start justify-between gap-4 border-b border-white/15 pb-7 md:flex-row md:items-center">
               <div>
                 <p className="text-[12px] font-semibold tracking-[0.14em] text-[#19c8b8] uppercase">
-                  CROSSNOW IN ACTION
+                  {ui.whySection.practiceEyebrow}
                 </p>
                 <h3 className="mt-1.5 text-[24px] font-bold text-white sm:text-[28px]">
-                  业务实践：立足医药商业化与医学一线
+                  {ui.whySection.practiceHeading}
                 </h3>
               </div>
               <Link
                 href="/solutions"
                 className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 text-[13.5px] font-semibold text-white transition-all hover:border-[#19c8b8] hover:bg-[#0fa396]"
               >
-                <span>探索完整实践</span>
+                <span>{ui.whySection.practiceCta}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-3">
-              {PRACTICE_PILLARS.map((item) => (
+              {content.practicePillars.map((item) => (
                 <div
                   key={item.title}
                   className="border-l-2 border-[#19c8b8] pl-5"

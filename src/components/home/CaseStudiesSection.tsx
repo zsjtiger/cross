@@ -3,16 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { CASE_STUDIES } from "@/data/site-content";
 import { CaseStudyVisual } from "@/components/visuals/CrossNowVisuals";
 import { useSiteModals } from "@/components/layout/SiteModalContext";
+import { useSiteContent } from "@/data/i18n";
 
 export function CaseStudiesSection() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const { openArticleModal } = useSiteModals();
+  const { content, ui, lang } = useSiteContent();
 
-  const total = CASE_STUDIES.length;
-  const current = CASE_STUDIES[currentIdx];
+  const total = content.caseStudies.length;
+  const current = content.caseStudies[currentIdx] ?? content.caseStudies[0];
 
   const handlePrev = () => {
     setCurrentIdx((prev) => (prev - 1 + total) % total);
@@ -41,13 +42,13 @@ export function CaseStudiesSection() {
           <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-[13px] font-semibold tracking-[0.12em] text-[#19c8b8] uppercase">
-                客户与实践场景
+                {ui.casesSection.eyebrow}
               </p>
               <h2
                 id="cases-heading"
                 className="mt-2 text-[28px] font-bold tracking-[-0.02em] text-white sm:text-[38px]"
               >
-                为高临床价值管线与优秀药企赋能
+                {ui.casesSection.heading}
               </h2>
             </div>
 
@@ -55,7 +56,7 @@ export function CaseStudiesSection() {
               href="/customers"
               className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 text-[14px] font-semibold text-white transition-all hover:border-[#19c8b8] hover:bg-[#0fa396]"
             >
-              <span>更多实践与客户</span>
+              <span>{ui.casesSection.cta}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
@@ -64,7 +65,7 @@ export function CaseStudiesSection() {
           <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Visual Diagram */}
             <div className="lg:col-span-6">
-              <CaseStudyVisual variant={current.variant} />
+              <CaseStudyVisual variant={current.variant} lang={lang} />
             </div>
 
             {/* Right Narrative Content */}
@@ -86,7 +87,7 @@ export function CaseStudiesSection() {
                 type="button"
                 onClick={() =>
                   openArticleModal({
-                    category: "行业商业化实践",
+                    category: ui.casesSection.modalCategory,
                     title: current.company,
                     date: current.subtitle,
                     summary: current.description,
@@ -95,14 +96,14 @@ export function CaseStudiesSection() {
                 }
                 className="mt-5 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#19c8b8] underline underline-offset-4 hover:text-white cursor-pointer"
               >
-                <span>查看实践要点</span>
+                <span>{ui.casesSection.viewHighlights}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
 
               {/* Linked Solution Tags */}
               <div className="mt-7 border-t border-white/12 pt-5">
                 <p className="text-[12px] font-semibold tracking-wider text-[#90b9be] uppercase">
-                  关联核心解决方案
+                  {ui.casesSection.linkedSolutions}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2.5">
                   {current.tags.map((tag) => (
@@ -131,7 +132,7 @@ export function CaseStudiesSection() {
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="上一个实践场景"
+                aria-label="Previous scenario"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#19c8b8] hover:bg-[#19c8b8] hover:text-[#082430] cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -142,7 +143,7 @@ export function CaseStudiesSection() {
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="下一个实践场景"
+                aria-label="Next scenario"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[#19c8b8] hover:bg-[#19c8b8] hover:text-[#082430] cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" />

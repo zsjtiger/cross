@@ -3,11 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { NEWS_LIST } from "@/data/site-content";
 import { useSiteModals } from "@/components/layout/SiteModalContext";
+import { useSiteContent } from "@/data/i18n";
 
 export function NewsSection() {
   const { openArticleModal } = useSiteModals();
+  const { content, ui } = useSiteContent();
 
   return (
     <section
@@ -20,13 +21,13 @@ export function NewsSection() {
           <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-                产品动态
+                {ui.newsSection.eyebrow}
               </p>
               <h2
                 id="news-heading"
                 className="mt-2 text-[28px] font-bold tracking-[-0.02em] text-[#102a43] sm:text-[38px]"
               >
-                我们正在持续迭代与发生的事情
+                {ui.newsSection.heading}
               </h2>
             </div>
 
@@ -34,14 +35,14 @@ export function NewsSection() {
               href="/resources#news"
               className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-[#d4e2f0] bg-white px-7 text-[14px] font-semibold text-[#102a43] transition-all hover:border-[#0fa396] hover:text-[#0a6f66]"
             >
-              <span>更多动态</span>
+              <span>{ui.newsSection.cta}</span>
               <ArrowUpRight className="h-4 w-4 text-[#0fa396]" />
             </Link>
           </div>
 
           {/* 3-Column News Cards */}
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {NEWS_LIST.map((item) => (
+            {content.newsList.map((item) => (
               <article
                 key={item.id}
                 className="flex flex-col justify-between rounded-[20px] border border-[#e3ecf5] bg-white p-7 shadow-[0_10px_28px_rgba(23,60,110,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#19c8b8] hover:shadow-[0_16px_38px_rgba(15,35,65,0.09)]"
@@ -72,7 +73,7 @@ export function NewsSection() {
                     onClick={() => openArticleModal(item)}
                     className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0a6f66] underline underline-offset-4 hover:text-[#095454] cursor-pointer"
                   >
-                    <span>了解详情</span>
+                    <span>{ui.newsSection.readMore}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </div>

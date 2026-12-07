@@ -3,29 +3,29 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { FEATURED_RESOURCE, RESOURCE_CARDS } from "@/data/site-content";
 import { ResourcePrismVisual } from "@/components/visuals/CrossNowVisuals";
 import { useSiteModals } from "@/components/layout/SiteModalContext";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 export function ResourcesSection() {
   const [startIdx, setStartIdx] = useState(0);
   const { openArticleModal } = useSiteModals();
+  const { content, ui } = useSiteContent();
 
+  const cards = content.resourceCards;
   const visibleCards = [
-    RESOURCE_CARDS[startIdx % RESOURCE_CARDS.length],
-    RESOURCE_CARDS[(startIdx + 1) % RESOURCE_CARDS.length],
-    RESOURCE_CARDS[(startIdx + 2) % RESOURCE_CARDS.length],
+    cards[startIdx % cards.length],
+    cards[(startIdx + 1) % cards.length],
+    cards[(startIdx + 2) % cards.length],
   ];
 
   const handlePrev = () => {
-    setStartIdx(
-      (prev) => (prev - 1 + RESOURCE_CARDS.length) % RESOURCE_CARDS.length
-    );
+    setStartIdx((prev) => (prev - 1 + cards.length) % cards.length);
   };
 
   const handleNext = () => {
-    setStartIdx((prev) => (prev + 1) % RESOURCE_CARDS.length);
+    setStartIdx((prev) => (prev + 1) % cards.length);
   };
 
   return (
@@ -39,13 +39,13 @@ export function ResourcesSection() {
           <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-                资源中心
+                {ui.resourcesSection.eyebrow}
               </p>
               <h2
                 id="resources-heading"
                 className="mt-2 text-[28px] font-bold tracking-[-0.02em] text-[#102a43] sm:text-[38px]"
               >
-                新资汇聚，洞见直达
+                {ui.resourcesSection.heading}
               </h2>
             </div>
 
@@ -53,14 +53,14 @@ export function ResourcesSection() {
               href="/resources"
               className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-[#d4e2f0] bg-white px-7 text-[14px] font-semibold text-[#102a43] transition-all hover:border-[#0fa396] hover:text-[#0a6f66]"
             >
-              <span>查看所有资源</span>
+              <span>{ui.resourcesSection.cta}</span>
               <ArrowUpRight className="h-4 w-4 text-[#0fa396]" />
             </Link>
           </div>
 
           {/* Asymmetric Split Bento & Carousel */}
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Left Featured Tall Card (~33%) */}
+            {/* Left Featured Tall Card */}
             <div
               className="flex flex-col justify-between overflow-hidden rounded-[22px] p-7 text-white lg:col-span-4 shadow-[0_18px_40px_rgba(9,84,84,0.2)]"
               style={{
@@ -70,21 +70,21 @@ export function ResourcesSection() {
             >
               <div>
                 <span className="inline-block rounded-full bg-white px-3.5 py-1 text-[12px] font-bold text-[#095454]">
-                  {FEATURED_RESOURCE.category}
+                  {content.featuredResource.category}
                 </span>
                 <h3 className="mt-4 text-[21px] font-bold leading-snug text-white">
-                  {FEATURED_RESOURCE.title}
+                  {content.featuredResource.title}
                 </h3>
                 <p className="mt-2 text-[13px] font-medium text-[#bdf5ef]">
-                  {FEATURED_RESOURCE.date}
+                  {content.featuredResource.date}
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => openArticleModal(FEATURED_RESOURCE)}
+                  onClick={() => openArticleModal(content.featuredResource)}
                   className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-[13.5px] font-semibold text-[#095454] shadow-sm transition-transform hover:translate-x-0.5 cursor-pointer"
                 >
-                  <span>立即查阅详情</span>
+                  <span>{ui.resourcesSection.featuredBtn}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
               </div>
@@ -94,7 +94,7 @@ export function ResourcesSection() {
               </div>
             </div>
 
-            {/* Right 3-Card Carousel (~67%) */}
+            {/* Right 3-Card Carousel */}
             <div className="flex flex-col justify-between lg:col-span-8">
               <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-3">
                 {visibleCards.map((res) => (
@@ -131,12 +131,12 @@ export function ResourcesSection() {
 
                     <div className="mt-6 border-t border-[#dde8f3] pt-4 flex items-center justify-between">
                       <span className="text-[12.5px] font-semibold text-[#0a6f66]">
-                        阅读手册要点
+                        {ui.resourcesSection.cardFooter}
                       </span>
                       <button
                         type="button"
                         onClick={() => openArticleModal(res)}
-                        aria-label={`查阅 ${res.title}`}
+                        aria-label={res.title}
                         className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d4e2f0] bg-white text-[#0a6f66] transition-all group-hover:border-[#0a6f66] group-hover:bg-[#0a6f66] group-hover:text-white cursor-pointer"
                       >
                         <ArrowUpRight className="h-4 w-4" />
@@ -146,12 +146,11 @@ export function ResourcesSection() {
                 ))}
               </div>
 
-              {/* Carousel Navigation Arrows */}
               <div className="mt-5 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={handlePrev}
-                  aria-label="上一组资源"
+                  aria-label="Previous resources"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d4e2f0] bg-white text-[#102a43] transition-colors hover:border-[#0fa396] hover:text-[#0a6f66] cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -159,7 +158,7 @@ export function ResourcesSection() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  aria-label="下一组资源"
+                  aria-label="Next resources"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d4e2f0] bg-white text-[#102a43] transition-colors hover:border-[#0fa396] hover:text-[#0a6f66] cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" />

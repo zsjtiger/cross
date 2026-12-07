@@ -3,38 +3,41 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { HERO_SLIDES } from "@/data/site-content";
 import { HeroArtwork } from "@/components/visuals/CrossNowVisuals";
 import { useSiteModals } from "@/components/layout/SiteModalContext";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 export function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const { openConsultModal } = useSiteModals();
+  const { content } = useSiteContent();
+
+  const slides = content.heroSlides;
 
   useEffect(() => {
     if (paused) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % slides.length);
     }, 6500);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, slides.length]);
 
-  const activeSlide = HERO_SLIDES[activeIndex];
+  const activeSlide = slides[activeIndex] ?? slides[0];
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    setActiveIndex((prev) => (prev + 1) % slides.length);
   };
 
   return (
     <section
       className="mx-auto max-w-[1380px] px-4 pt-4 sm:px-6"
-      aria-label="踏雪科技核心聚焦"
+      aria-label="CrossNow Hero Showcase"
     >
       <div
         onMouseEnter={() => setPaused(true)}
@@ -66,7 +69,7 @@ export function HeroSlider() {
               {activeSlide.primaryCtaAction === "consult" ? (
                 <button
                   type="button"
-                  onClick={() => openConsultModal("卓盈 Zoyine CRM 产品演示")}
+                  onClick={() => openConsultModal()}
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-[#0a2335] px-7 text-[14.5px] font-semibold text-white shadow-[0_10px_28px_rgba(10,35,53,0.34)] transition-all hover:-translate-y-0.5 hover:bg-[#102a43] cursor-pointer"
                 >
                   <span>{activeSlide.primaryCtaLabel}</span>
@@ -93,11 +96,11 @@ export function HeroSlider() {
           </div>
         </div>
 
-        {/* Left / Right Subtle Controls */}
+        {/* Left / Right Controls */}
         <button
           type="button"
           onClick={handlePrev}
-          aria-label="上一张焦点图"
+          aria-label="Previous slide"
           className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0a2335]/35 text-white opacity-0 backdrop-blur-sm transition-all hover:bg-[#0a2335]/70 group-hover:opacity-100 md:inline-flex cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -105,20 +108,20 @@ export function HeroSlider() {
         <button
           type="button"
           onClick={handleNext}
-          aria-label="下一张焦点图"
+          aria-label="Next slide"
           className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0a2335]/35 text-white opacity-0 backdrop-blur-sm transition-all hover:bg-[#0a2335]/70 group-hover:opacity-100 md:inline-flex cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        {/* Bottom Veeva-style Horizontal Bar Indicators */}
+        {/* Bottom Horizontal Bar Indicators */}
         <div className="relative z-10 flex items-center justify-center gap-2.5 pb-6">
-          {HERO_SLIDES.map((slide, idx) => (
+          {slides.map((slide, idx) => (
             <button
               key={slide.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              aria-label={`切换到第 ${idx + 1} 张幻灯片：${slide.eyebrow}`}
+              aria-label={`Slide ${idx + 1}: ${slide.eyebrow}`}
               className={cn(
                 "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
                 idx === activeIndex

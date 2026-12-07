@@ -11,10 +11,7 @@ import {
   BarChart3,
   CheckCircle2,
 } from "lucide-react";
-import {
-  OPERATIONAL_CHAIN_STEPS,
-  SOLUTIONS_LIST,
-} from "@/data/site-content";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 const SOLUTION_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -26,12 +23,13 @@ const SOLUTION_ICONS: Record<string, React.ComponentType<{ className?: string }>
 };
 
 export function SolutionsSection() {
+  const { content, ui } = useSiteContent();
   const [activeStepId, setActiveStepId] = useState(
-    OPERATIONAL_CHAIN_STEPS[0].id
+    content.operationalChainSteps[0].id
   );
   const activeStep =
-    OPERATIONAL_CHAIN_STEPS.find((s) => s.id === activeStepId) ??
-    OPERATIONAL_CHAIN_STEPS[0];
+    content.operationalChainSteps.find((s) => s.id === activeStepId) ??
+    content.operationalChainSteps[0];
 
   return (
     <section
@@ -44,13 +42,13 @@ export function SolutionsSection() {
           <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-[13px] font-semibold tracking-[0.12em] text-[#0fa396] uppercase">
-                我们的解决方案
+                {ui.solutionsSection.eyebrow}
               </p>
               <h2
                 id="solutions-heading"
                 className="mt-2 text-[28px] font-bold tracking-[-0.02em] text-[#102a43] sm:text-[38px]"
               >
-                构筑医药商业化全链路智能运营平台
+                {ui.solutionsSection.heading}
               </h2>
             </div>
 
@@ -58,14 +56,14 @@ export function SolutionsSection() {
               href="/zhuoying"
               className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-[#d4e2f0] bg-white px-7 text-[14px] font-semibold text-[#102a43] transition-all hover:border-[#0fa396] hover:text-[#0a6f66]"
             >
-              <span>探索卓盈 CRM</span>
+              <span>{ui.solutionsSection.cta}</span>
               <ArrowUpRight className="h-4 w-4 text-[#0fa396]" />
             </Link>
           </div>
 
-          {/* 3 + 2 Solutions Grid */}
+          {/* 3 + 2 + 1 Grid */}
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {SOLUTIONS_LIST.map((sol) => {
+            {content.solutionsList.map((sol) => {
               const Icon = SOLUTION_ICONS[sol.iconKey] ?? Layers;
               return (
                 <Link
@@ -87,24 +85,24 @@ export function SolutionsSection() {
 
                   <div className="mt-6">
                     <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#0a6f66] underline underline-offset-4">
-                      了解详情
+                      {ui.solutionsSection.viewDetails}
                     </span>
                   </div>
                 </Link>
               );
             })}
 
-            {/* 6th Balanced CTA Slot inside 3-col grid so 3+2+1 feels intentional & clean */}
+            {/* 6th Balanced CTA Slot */}
             <div className="flex flex-col justify-between rounded-[20px] border border-[#0fa396]/30 bg-gradient-to-br from-[#095454] to-[#0a6f66] p-7 text-white shadow-[0_12px_30px_rgba(9,84,84,0.18)]">
               <div>
                 <p className="text-[12px] font-semibold tracking-[0.12em] text-[#98f2e8] uppercase">
-                  定制评估
+                  {ui.solutionsSection.customCardEyebrow}
                 </p>
                 <h3 className="mt-3 text-[21px] font-bold leading-snug text-white">
-                  匹配您的产品管线与团队规模
+                  {ui.solutionsSection.customCardTitle}
                 </h3>
                 <p className="mt-2.5 text-[14px] leading-[1.75] text-[#d3efec]">
-                  无论普药广覆盖、创新肿瘤线还是罕见病精细化准入，均可提供贴合场景的敏捷部署与配置。
+                  {ui.solutionsSection.customCardDesc}
                 </p>
               </div>
               <div className="mt-6">
@@ -112,36 +110,35 @@ export function SolutionsSection() {
                   href="/solutions"
                   className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-[13.5px] font-semibold text-[#095454] transition-transform hover:translate-x-0.5"
                 >
-                  <span>查看全部方案详情</span>
+                  <span>{ui.solutionsSection.customCardBtn}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Interactive 5-Step Full-Chain Operational Loop (from CrossNow Home) */}
+          {/* Interactive 5-Step Operational Loop */}
           <div className="mt-10 rounded-[20px] border border-[#e3ecf5] bg-white p-6 shadow-[0_10px_28px_rgba(23,60,110,0.05)] md:p-8">
             <div className="flex flex-col justify-between gap-3 border-b border-[#edf3fa] pb-5 md:flex-row md:items-end">
               <div>
                 <span className="text-[12px] font-semibold tracking-wider text-[#0fa396] uppercase">
-                  FULL-CHAIN COMMERCIAL LOOP
+                  {ui.solutionsSection.chainEyebrow}
                 </span>
                 <h3 className="mt-1 text-[21px] font-bold text-[#102a43]">
-                  服务药企运营全链条：从策略设计到落地执行闭环
+                  {ui.solutionsSection.chainHeading}
                 </h3>
               </div>
               <p className="text-[13px] text-[#526e90]">
-                点击下方任意阶段查看闭环要素
+                {ui.solutionsSection.chainHint}
               </p>
             </div>
 
-            {/* Step Tabs */}
             <div
               className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
               role="tablist"
-              aria-label="药企运营全链条五步闭环"
+              aria-label="Operational Loop Steps"
             >
-              {OPERATIONAL_CHAIN_STEPS.map((step) => {
+              {content.operationalChainSteps.map((step) => {
                 const isSelected = step.id === activeStep.id;
                 return (
                   <button
@@ -163,7 +160,7 @@ export function SolutionsSection() {
                         isSelected ? "text-[#98f2e8]" : "text-[#0fa396]"
                       )}
                     >
-                      STEP {step.num}
+                      {ui.solutionsSection.stepPrefix} {step.num}
                     </span>
                     <span className="mt-0.5 block text-[15px] font-bold">
                       {step.title}
@@ -173,7 +170,6 @@ export function SolutionsSection() {
               })}
             </div>
 
-            {/* Active Step Detail Panel */}
             <div className="mt-5 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#edf3fa] bg-[#f3f8fd] p-5 md:grid-cols-12 md:p-6">
               <div className="md:col-span-4">
                 <span className="inline-block rounded-full bg-[#eaf4f3] px-3 py-1 text-[12px] font-semibold text-[#0a6f66]">

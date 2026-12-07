@@ -32,15 +32,13 @@ const SiteModalContext = createContext<SiteModalContextValue | null>(null);
 
 export function SiteModalProvider({ children }: { children: React.ReactNode }) {
   const [consultOpen, setConsultOpen] = useState(false);
-  const [consultTopic, setConsultTopic] = useState("卓盈 Zoyine CRM 产品演示");
+  const [consultTopic, setConsultTopic] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [articleItem, setArticleItem] = useState<ArticleModalItem | null>(null);
 
   const openConsultModal = (defaultTopic?: string) => {
-    if (defaultTopic) {
-      setConsultTopic(defaultTopic);
-    }
+    setConsultTopic(defaultTopic ?? "");
     setSearchOpen(false);
     setAuthOpen(false);
     setArticleItem(null);

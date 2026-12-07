@@ -13,32 +13,29 @@ import {
   Mail,
   ArrowUpRight,
   UserCheck,
+  Globe,
 } from "lucide-react";
 import { CrossNowLogo } from "./CrossNowLogo";
 import { useSiteModals } from "./SiteModalContext";
-import { BRAND_INFO, TOP_MEGA_MENU } from "@/data/site-content";
+import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
-
-const MAIN_NAV_LINKS = [
-  { label: "CrossNow 平台", href: "/crossnow" },
-  { label: "卓盈 CRM", href: "/zhuoying" },
-  { label: "客户与实践", href: "/customers" },
-  { label: "资源中心", href: "/resources" },
-  { label: "关于我们", href: "/about" },
-];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { openConsultModal, openSearchModal, openAuthModal } = useSiteModals();
+  const { content, ui, toggleLang } = useSiteContent();
 
   const [megaOpen, setMegaOpen] = useState(false);
-  const [activeCategoryId, setActiveCategoryId] = useState(TOP_MEGA_MENU[0].id);
+  const [activeCategoryId, setActiveCategoryId] = useState(
+    content.megaMenu[0].id
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeCategory =
-    TOP_MEGA_MENU.find((cat) => cat.id === activeCategoryId) ?? TOP_MEGA_MENU[0];
+    content.megaMenu.find((cat) => cat.id === activeCategoryId) ??
+    content.megaMenu[0];
 
   const handleOpenMega = () => {
     if (closeTimeoutRef.current) {
@@ -59,23 +56,27 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Tier 1: Utility Top Bar (Veeva-style dark strip in CrossNow deep teal) */}
+      {/* Tier 1: Utility Top Bar */}
       <div className="hidden bg-[#09484b] text-[12px] text-[#d9efed] md:block">
         <div className="mx-auto flex h-9 max-w-[1380px] items-center justify-between px-6">
           <div className="flex items-center gap-6">
             <a
-              href={`tel:${BRAND_INFO.phone}`}
+              href="tel:18531829771"
               className="inline-flex items-center gap-1.5 transition-colors hover:text-[#19c8b8]"
             >
               <Phone className="h-3.5 w-3.5 text-[#19c8b8]" />
-              <span>官方热线 {BRAND_INFO.phone}</span>
+              <span>
+                {ui.header.hotlinePrefix} {content.brandInfo.phone}
+              </span>
             </a>
             <a
-              href={`mailto:${BRAND_INFO.email}`}
+              href={`mailto:${content.brandInfo.email}`}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-[#19c8b8]"
             >
               <Mail className="h-3.5 w-3.5 text-[#19c8b8]" />
-              <span>咨询邮箱 {BRAND_INFO.email}</span>
+              <span>
+                {ui.header.emailPrefix} {content.brandInfo.email}
+              </span>
             </a>
           </div>
           <div className="flex items-center gap-5">
@@ -83,19 +84,19 @@ export function SiteHeader() {
               href="/crossnow"
               className="transition-colors hover:text-[#19c8b8]"
             >
-              CrossNow 平台
+              {ui.header.quickPlatform}
             </Link>
             <Link
               href="/zhuoying"
               className="transition-colors hover:text-[#19c8b8]"
             >
-              卓盈 CRM
+              {ui.header.quickCrm}
             </Link>
             <Link
               href="/solutions"
               className="transition-colors hover:text-[#19c8b8]"
             >
-              全链条方案
+              {ui.header.quickSolutions}
             </Link>
             <button
               type="button"
@@ -103,7 +104,7 @@ export function SiteHeader() {
               className="inline-flex items-center gap-1 font-medium text-[#19c8b8] transition-colors hover:text-white cursor-pointer"
             >
               <UserCheck className="h-3.5 w-3.5" />
-              <span>官网通行证</span>
+              <span>{ui.header.portalPass}</span>
             </button>
           </div>
         </div>
@@ -115,15 +116,15 @@ export function SiteHeader() {
           <Link
             href="/"
             className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0fa396] rounded-lg"
-            aria-label="踏雪科技 CrossNow 首页"
+            aria-label="CrossNow Home"
           >
             <CrossNowLogo variant="dark" />
           </Link>
 
           {/* Desktop Nav */}
           <nav
-            className="hidden items-center gap-1 lg:flex"
-            aria-label="主导航"
+            className="hidden items-center gap-0.5 xl:gap-1 lg:flex"
+            aria-label="Main Navigation"
           >
             {/* Mega-Menu Trigger */}
             <div
@@ -136,13 +137,13 @@ export function SiteHeader() {
                 onClick={() => setMegaOpen((prev) => !prev)}
                 aria-expanded={megaOpen}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors cursor-pointer",
+                  "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap",
                   megaOpen || pathname.startsWith("/solutions")
                     ? "bg-[#eaf4f3] text-[#0a6f66]"
                     : "text-[#4a6280] hover:bg-[#f3f8fd] hover:text-[#102a43]"
                 )}
               >
-                <span>产品与方案</span>
+                <span>{ui.header.navProducts}</span>
                 <ChevronDown
                   className={cn(
                     "h-4 w-4 transition-transform duration-200",
@@ -152,16 +153,15 @@ export function SiteHeader() {
               </button>
             </div>
 
-            {MAIN_NAV_LINKS.map((item) => {
+            {ui.header.navLinks.map((item) => {
               const isActive =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
+                pathname === item.href || pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors",
+                    "relative rounded-full px-3 py-2 text-[13.5px] xl:text-[14px] font-medium transition-colors whitespace-nowrap",
                     isActive
                       ? "text-[#0a6f66] bg-[#eaf4f3]/70"
                       : "text-[#4a6280] hover:bg-[#f3f8fd] hover:text-[#102a43]"
@@ -177,30 +177,42 @@ export function SiteHeader() {
           </nav>
 
           {/* Right Utilities */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={openSearchModal}
-              aria-label="站内搜索"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-transparent px-3 text-[13.5px] font-medium text-[#4a6280] transition-colors hover:border-[#e3ecf5] hover:bg-[#f3f8fd] hover:text-[#102a43] cursor-pointer"
+              aria-label={ui.header.search}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-transparent px-2.5 text-[13.5px] font-medium text-[#4a6280] transition-colors hover:border-[#e3ecf5] hover:bg-[#f3f8fd] hover:text-[#102a43] cursor-pointer"
             >
               <Search className="h-4 w-4" />
-              <span className="hidden sm:inline">搜索</span>
+              <span className="hidden xl:inline">{ui.header.search}</span>
+            </button>
+
+            {/* Veeva-style Language Switch Pill */}
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label="切换语言 / Switch Language"
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full border border-[#d4e2f0] bg-[#f8fbfe] px-3 sm:px-3.5 text-[12.5px] sm:text-[13px] font-semibold text-[#0a6f66] transition-all hover:border-[#0fa396] hover:bg-[#eaf4f3] cursor-pointer whitespace-nowrap"
+            >
+              <Globe className="h-3.5 w-3.5 text-[#0fa396]" />
+              <span className="hidden sm:inline">{ui.header.langToggleText}</span>
+              <span className="sm:hidden">{ui.header.langBadgeShort}</span>
             </button>
 
             <button
               type="button"
-              onClick={() => openConsultModal("产品演示与商业化方案咨询")}
-              className="hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0a6f66] px-5 text-[13.5px] font-semibold text-white shadow-[0_6px_18px_rgba(10,111,102,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#095454] cursor-pointer"
+              onClick={() => openConsultModal()}
+              className="hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0a6f66] px-4 xl:px-5 text-[13.5px] font-semibold text-white shadow-[0_6px_18px_rgba(10,111,102,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#095454] cursor-pointer whitespace-nowrap"
             >
-              <span>预约演示</span>
+              <span>{ui.header.bookDemo}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "关闭菜单" : "打开菜单"}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e3ecf5] text-[#102a43] lg:hidden cursor-pointer"
             >
               {mobileMenuOpen ? (
@@ -212,7 +224,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Veeva-Style 2-Column Desktop Mega-Menu */}
+        {/* Desktop 2-Column Mega-Menu */}
         {megaOpen && (
           <div
             onMouseEnter={handleOpenMega}
@@ -223,10 +235,10 @@ export function SiteHeader() {
               {/* Left Category Column */}
               <div className="col-span-4 border-r border-[#edf3fa] pr-6">
                 <p className="mb-3 px-3 text-[11px] font-semibold tracking-wider text-[#526e90] uppercase">
-                  产品与解决方案矩阵
+                  {ui.header.megaEyebrow}
                 </p>
                 <ul className="space-y-1.5">
-                  {TOP_MEGA_MENU.map((cat) => {
+                  {content.megaMenu.map((cat) => {
                     const active = cat.id === activeCategory.id;
                     return (
                       <li key={cat.id}>
@@ -266,7 +278,7 @@ export function SiteHeader() {
                     onClick={() => setMegaOpen(false)}
                     className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#0a6f66] hover:underline"
                   >
-                    <span>全部方案</span>
+                    <span>{ui.header.allSolutions}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -305,7 +317,7 @@ export function SiteHeader() {
                 onClick={() => setMobileProductsOpen((p) => !p)}
                 className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] font-semibold text-[#102a43] hover:bg-[#f3f8fd] cursor-pointer"
               >
-                <span>产品与方案</span>
+                <span>{ui.header.navProducts}</span>
                 <ChevronDown
                   className={cn(
                     "h-4 w-4 transition-transform",
@@ -315,7 +327,7 @@ export function SiteHeader() {
               </button>
               {mobileProductsOpen && (
                 <div className="ml-3 space-y-1 border-l-2 border-[#19c8b8] pl-3 py-1">
-                  {TOP_MEGA_MENU.map((cat) => (
+                  {content.megaMenu.map((cat) => (
                     <Link
                       key={cat.id}
                       href={cat.items[0]?.href ?? "/solutions"}
@@ -328,7 +340,7 @@ export function SiteHeader() {
                 </div>
               )}
 
-              {MAIN_NAV_LINKS.map((item) => (
+              {ui.header.navLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -350,11 +362,11 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  openConsultModal("产品演示与商业化咨询");
+                  openConsultModal();
                 }}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0a6f66] text-[14px] font-semibold text-white cursor-pointer"
               >
-                <span>预约产品演示</span>
+                <span>{ui.header.bookDemo}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
               <button
@@ -365,7 +377,7 @@ export function SiteHeader() {
                 }}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#e3ecf5] bg-[#f3f8fd] text-[14px] font-medium text-[#33475e] cursor-pointer"
               >
-                <span>官网通行证 / 登录</span>
+                <span>{ui.header.mobileAuthBtn}</span>
               </button>
             </div>
           </div>
