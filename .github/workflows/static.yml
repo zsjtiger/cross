@@ -1,43 +1,120 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Build and Deploy Static Site
 
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches:
+      - main
+    tags:
+      - "v*"
   workflow_dispatch:
+    inputs:
+      base_path:
+        description: "Optional base path for standalone static bundle (e.g. /cross or empty for root)"
+        required: false
+        default: ""
+        type: string
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
+  build:
+    name: Build Static Bundle & Artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Build standalone static export
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ inputs.base_path || '' }}
+        run: |
+          npm run build
+          touch out/.nojekyll
+          mkdir -p dist-artifacts
+          tar -czf dist-artifacts/crossnow-static-dist.tar.gz -C out .
+
+      - name: Upload downloadable static bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crossnow-static-dist
+          path: |
+            out/
+            dist-artifacts/crossnow-static-dist.tar.gz
+          retention-days: 30
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Rebuild for GitHub Pages base path if needed
+        if: ${{ steps.pages.outputs.base_path != (inputs.base_path || '') }}
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          rm -rf out
+          npm run build
+          touch out/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  release-static:
+    name: Publish Static Release Archive
+    needs: build
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download standalone static bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: crossnow-static-dist
+          path: release-files
+
+      - name: Create GitHub Release with static archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            release-files/dist-artifacts/crossnow-static-dist.tar.gz \
+            --repo "${GITHUB_REPOSITORY}" \
+            --generate-notes \
+            --title "CrossNow Static Site ${GITHUB_REF_NAME}"
