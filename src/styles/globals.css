@@ -1,37 +1,100 @@
 @import "tailwindcss";
-@import "swiper/css";
-@import "swiper/css/effect-cards";
-
 
 @theme {
-  --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F8F9FA;
-  --color-text-primary: #212529;
-  --color-text-secondary: #495057;
-  --color-accent: #FF5722;
-  --color-accent-alt: #00BFFF;
-  --color-status-positive: #28A745;
-  --color-status-negative: #DC3545;
-  --color-status-neutral: #FFC107;
+  --color-cn-bg: #f3f8fd;
+  --color-cn-white: #ffffff;
+  --color-cn-surface: #eef4fa;
+  --color-cn-teal-pale: #eaf4f3;
+  --color-cn-dark-bg: #095454;
+  --color-cn-ink-deep: #0c2c3d;
+  --color-cn-dark: #102a43;
+  --color-cn-dark-soft: #33475e;
+  --color-cn-mid: #4a6280;
+  --color-cn-light: #526e90;
+  --color-cn-border: #e3ecf5;
+  --color-cn-border-lt: #edf3fa;
+  --color-cn-teal-bright: #19c8b8;
+  --color-cn-teal: #0fa396;
+  --color-cn-teal-deep: #0a6f66;
+  --color-cn-blue: #2f7fe0;
+  --color-cn-orange: #d98040;
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-html.dark {
-  --color-bg-primary: #1A1A2E;
-  --color-bg-secondary: #24263B;
-  --color-text-primary: #E0E0E0;
-  --color-text-secondary: #A0A0A0;
-  --color-accent: #6C63FF;
-  --color-accent-alt: #00BFFF;
-  --color-status-positive: #00C853;
-  --color-status-negative: #FF5252;
-  --color-status-neutral: #FFD600;
+  body {
+    background-color: #f3f8fd;
+    background-image:
+      radial-gradient(1500px 950px at 88% -10%, rgba(25, 200, 184, 0.12) 0%, transparent 60%),
+      radial-gradient(1500px 1000px at -10% 105%, rgba(47, 127, 224, 0.10) 0%, transparent 60%);
+    background-attachment: fixed;
+    color: #102a43;
+    font-family:
+      var(--font-jakarta),
+      var(--font-noto-sc),
+      "PingFang SC",
+      "SF Pro SC",
+      "Microsoft YaHei",
+      -apple-system,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
-/* 🧱 Base Styles */
-body {
-  background: var(--color-bg-primary);
-  color: var(--color-primary-text);
-  font-family: 'Rubik', sans-serif;
+@keyframes cn-marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes cn-marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.cn-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: cn-marquee-left 42s linear infinite;
+}
+
+.cn-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: cn-marquee-right 48s linear infinite;
+}
+
+.cn-marquee-wrapper:hover .cn-marquee-left,
+.cn-marquee-wrapper:hover .cn-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f8fd;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5d6e8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0fa396;
 }
