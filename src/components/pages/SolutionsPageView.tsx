@@ -63,12 +63,20 @@ export function SolutionsPageView() {
 
                   <div className="mt-6 flex items-center justify-between border-t border-[#e3ecf5] pt-4">
                     <Link
-                      href={sol.id === "zoyine-crm" ? "/zhuoying" : "/contact"}
+                      href={
+                        sol.id === "zoyine-crm"
+                          ? "/zhuoying"
+                          : sol.id === "governed-ask-data"
+                          ? "/governed-ask-data"
+                          : "/contact"
+                      }
                       className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0a6f66] hover:underline"
                     >
                       <span>
                         {sol.id === "zoyine-crm"
                           ? ui.solutionsPage.moduleCtaZoyine
+                          : sol.id === "governed-ask-data"
+                          ? ui.solutionsPage.moduleCtaAskData
                           : ui.solutionsPage.moduleCtaConsult}
                       </span>
                       <ArrowUpRight className="h-4 w-4" />

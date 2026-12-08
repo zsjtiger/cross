@@ -85,6 +85,12 @@ export function InteractiveModals() {
             href: "/zhuoying",
           },
           {
+            title: "Governed Ask-Data (JanusAI) — Enterprise Semantic Query & RBAC",
+            category: "Solutions",
+            desc: "Unified semantic layer with RLAC/CLAC row & column permissions, 20 data sources & audit trail",
+            href: "/governed-ask-data",
+          },
+          {
             title: "Full-Chain Commercial Execution Solutions",
             category: "Solutions",
             desc: "Market strategy, stage milestones, dual battlefronts, role synergy & platform capabilities",
@@ -121,6 +127,12 @@ export function InteractiveModals() {
             category: "实战示例",
             desc: "输出目标医生、拜访时间、所需学术资料、医生偏好、下次拜访建议与推荐依据 6 维清单并支持编辑回填",
             href: "/crossnow#visit-prep-demo",
+          },
+          {
+            title: "受控智能问数（Governed Ask-Data / JanusAI）",
+            category: "解决方案",
+            desc: "同一张数据表，千人千权。统一语义层认证口径 + 行/列权限隔离，原生直连 20 种数据源",
+            href: "/governed-ask-data",
           },
           {
             title: "卓盈 Zoyine CRM — 医药企业商业运营智能化平台",

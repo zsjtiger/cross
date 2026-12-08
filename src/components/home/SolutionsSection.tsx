@@ -10,6 +10,7 @@ import {
   FileCheck2,
   BarChart3,
   CheckCircle2,
+  ShieldCheck,
 } from "lucide-react";
 import { useSiteContent } from "@/data/i18n";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ const SOLUTION_ICONS: Record<string, React.ComponentType<{ className?: string }>
   data: Database,
   medical: FileCheck2,
   bi: BarChart3,
+  "ask-data": ShieldCheck,
 };
 
 export function SolutionsSection() {
@@ -61,7 +63,7 @@ export function SolutionsSection() {
             </Link>
           </div>
 
-          {/* 3 + 2 + 1 Grid */}
+          {/* 3 x 2 Balanced Grid for 6 Core Solutions */}
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {content.solutionsList.map((sol) => {
               const Icon = SOLUTION_ICONS[sol.iconKey] ?? Layers;
@@ -91,30 +93,28 @@ export function SolutionsSection() {
                 </Link>
               );
             })}
+          </div>
 
-            {/* 6th Balanced CTA Slot */}
-            <div className="flex flex-col justify-between rounded-[20px] border border-[#0fa396]/30 bg-gradient-to-br from-[#095454] to-[#0a6f66] p-7 text-white shadow-[0_12px_30px_rgba(9,84,84,0.18)]">
-              <div>
-                <p className="text-[12px] font-semibold tracking-[0.12em] text-[#98f2e8] uppercase">
-                  {ui.solutionsSection.customCardEyebrow}
-                </p>
-                <h3 className="mt-3 text-[21px] font-bold leading-snug text-white">
-                  {ui.solutionsSection.customCardTitle}
-                </h3>
-                <p className="mt-2.5 text-[14px] leading-[1.75] text-[#d3efec]">
-                  {ui.solutionsSection.customCardDesc}
-                </p>
-              </div>
-              <div className="mt-6">
-                <Link
-                  href="/solutions"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-[13.5px] font-semibold text-[#095454] transition-transform hover:translate-x-0.5"
-                >
-                  <span>{ui.solutionsSection.customCardBtn}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
+          {/* Balanced Full-Width Custom Rollout Strip */}
+          <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-[20px] border border-[#0fa396]/30 bg-gradient-to-r from-[#095454] via-[#0a6462] to-[#0a6f66] px-7 py-6 text-white shadow-[0_12px_30px_rgba(9,84,84,0.16)] md:flex-row md:items-center">
+            <div className="max-w-[780px]">
+              <p className="text-[12px] font-semibold tracking-[0.12em] text-[#98f2e8] uppercase">
+                {ui.solutionsSection.customCardEyebrow}
+              </p>
+              <h3 className="mt-1.5 text-[20px] font-bold leading-snug text-white">
+                {ui.solutionsSection.customCardTitle}
+              </h3>
+              <p className="mt-1.5 text-[14px] leading-[1.7] text-[#d3efec]">
+                {ui.solutionsSection.customCardDesc}
+              </p>
             </div>
+            <Link
+              href="/solutions"
+              className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-white px-6 text-[13.5px] font-semibold text-[#095454] transition-transform hover:translate-x-0.5"
+            >
+              <span>{ui.solutionsSection.customCardBtn}</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
 
           {/* Interactive 5-Step Operational Loop */}

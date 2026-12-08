@@ -93,6 +93,12 @@ export function SiteHeader() {
               {ui.header.quickCrm}
             </Link>
             <Link
+              href="/governed-ask-data"
+              className="transition-colors hover:text-[#19c8b8]"
+            >
+              {ui.header.quickAskData}
+            </Link>
+            <Link
               href="/solutions"
               className="transition-colors hover:text-[#19c8b8]"
             >
@@ -138,7 +144,9 @@ export function SiteHeader() {
                 aria-expanded={megaOpen}
                 className={cn(
                   "inline-flex items-center gap-1 rounded-full px-3 py-2 text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap",
-                  megaOpen || pathname.startsWith("/solutions")
+                  megaOpen ||
+                    pathname.startsWith("/solutions") ||
+                    pathname.startsWith("/governed-ask-data")
                     ? "bg-[#eaf4f3] text-[#0a6f66]"
                     : "text-[#4a6280] hover:bg-[#f3f8fd] hover:text-[#102a43]"
                 )}

@@ -122,6 +122,11 @@ export const TOP_MEGA_MENU_EN: NavMegaCategory[] = [
       "Unify compliant medical events, resource allocation, and BI dashboards for high-value clinical pipelines.",
     items: [
       {
+        title: "Governed Ask-Data (JanusAI)",
+        desc: "Unified semantic metrics with deterministic row/column RBAC across 20 sources",
+        href: "/governed-ask-data",
+      },
+      {
         title: "Medical Evidence & Compliant Events",
         desc: "End-to-end academic event compliance, budget oversight & audit trails",
         href: "/solutions#medical",
@@ -407,6 +412,14 @@ export const SOLUTIONS_LIST_EN = [
       "Combine internal call/event metrics with channel sell-out flows in live dashboards for agile SFE and leadership decisions.",
     href: "/solutions#bi",
     iconKey: "bi",
+  },
+  {
+    id: "governed-ask-data",
+    title: "Governed Ask-Data (JanusAI)",
+    description:
+      "One data table, per-user access. Codify certified metrics and row/column permissions in one semantic layer across 20 native data sources with full audit lineage.",
+    href: "/governed-ask-data",
+    iconKey: "ask-data",
   },
 ];
 

@@ -185,6 +185,11 @@ export const TOP_MEGA_MENU: NavMegaCategory[] = [
     summary: "整合内外数据资产与 BI 大屏，以医学循证驱动高临床价值管线高效放量。",
     items: [
       {
+        title: "受控智能问数（Governed Ask-Data）",
+        desc: "统一语义层与行列权限控制，直连 20 种数据源、零搬家且全量审计",
+        href: "/governed-ask-data",
+      },
+      {
         title: "医学循证与合规学术会议",
         desc: "学术会议规范管理、资源投入监控与全程合规留痕",
         href: "/solutions#medical",
@@ -470,6 +475,14 @@ export const SOLUTIONS_LIST = [
       "集成可视化 BI 仪表盘与经营大屏，汇聚内外流向、漏斗与拜访成效数据，驱动 SFE 与管理层明智决策。",
     href: "/solutions#bi",
     iconKey: "bi",
+  },
+  {
+    id: "governed-ask-data",
+    title: "受控智能问数（Governed Ask-Data）",
+    description:
+      "同一张数据表，千人千权。统一语义层沉淀认证口径与行/列级角色权限，原生直连 20 种数据源、零迁移，全量血缘溯源与审计留痕。",
+    href: "/governed-ask-data",
+    iconKey: "ask-data",
   },
 ];
 
