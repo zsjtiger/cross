@@ -11,10 +11,13 @@ import {
   Mail,
   ShieldCheck,
   Sparkles,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { useSiteModals } from "./SiteModalContext";
 import { useSiteContent } from "@/data/i18n";
 import { CrossNowLogo } from "./CrossNowLogo";
+import { submitDemoRequest } from "@/lib/demo-requests";
 
 export function InteractiveModals() {
   const {
@@ -31,7 +34,7 @@ export function InteractiveModals() {
     openConsultModal,
   } = useSiteModals();
 
-  const { content, ui, isEn } = useSiteContent();
+  const { content, ui, isEn, lang } = useSiteContent();
 
   // Consultation Form State
   const [name, setName] = useState("");
@@ -39,6 +42,8 @@ export function InteractiveModals() {
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [consultSubmitting, setConsultSubmitting] = useState(false);
+  const [consultError, setConsultError] = useState<string | null>(null);
 
   const activeTopic = consultTopic || ui.modals.topicOptions[0];
 
@@ -50,6 +55,8 @@ export function InteractiveModals() {
   const [authIdentifier, setAuthIdentifier] = useState("");
   const [authPassword, setAuthPassword] = useState("");
   const [authSubmitted, setAuthSubmitted] = useState(false);
+  const [authSubmitting, setAuthSubmitting] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const searchableItems = useMemo(() => {
     const pages = isEn
@@ -207,19 +214,80 @@ export function InteractiveModals() {
       .slice(0, 8);
   }, [query, searchableItems]);
 
-  const handleConsultSubmit = (e: React.FormEvent) => {
+  const handleConsultSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !company.trim() || !contact.trim()) return;
-    setSubmitted(true);
+    if (
+      !name.trim() ||
+      !company.trim() ||
+      !contact.trim() ||
+      consultSubmitting
+    ) {
+      return;
+    }
+
+    setConsultError(null);
+    setConsultSubmitting(true);
+
+    const res = await submitDemoRequest({
+      name,
+      company,
+      contact,
+      topic: activeTopic,
+      notes: message,
+      source: "consult_modal",
+      language: lang,
+    });
+
+    setConsultSubmitting(false);
+    if (res.ok) {
+      setSubmitted(true);
+    } else {
+      setConsultError(ui.modals.submitError);
+    }
   };
 
   const resetConsult = () => {
     setSubmitted(false);
+    setConsultError(null);
     setName("");
     setCompany("");
     setContact("");
     setMessage("");
     closeConsultModal();
+  };
+
+  const handleAuthSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!authIdentifier.trim() || authSubmitting) return;
+
+    if (authTab === "login") {
+      setAuthSubmitted(true);
+      return;
+    }
+
+    if (!authPassword.trim()) return;
+
+    setAuthError(null);
+    setAuthSubmitting(true);
+
+    const res = await submitDemoRequest({
+      name: authIdentifier,
+      company: authPassword,
+      contact: authIdentifier,
+      topic: isEn
+        ? "Enterprise Account Portal Request"
+        : "官网通行证企业开通申请",
+      notes: "",
+      source: "auth_register",
+      language: lang,
+    });
+
+    setAuthSubmitting(false);
+    if (res.ok) {
+      setAuthSubmitted(true);
+    } else {
+      setAuthError(ui.modals.submitError);
+    }
   };
 
   return (
@@ -382,6 +450,16 @@ export function InteractiveModals() {
                   />
                 </div>
 
+                {consultError && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2 rounded-xl border border-[#c93b3b]/30 bg-[#fff5f5] px-3.5 py-2.5 text-[12.5px] text-[#c93b3b]"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{consultError}</span>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <div className="flex items-center gap-3 text-[12px] text-[#526e90]">
                     <span className="inline-flex items-center gap-1">
@@ -395,10 +473,20 @@ export function InteractiveModals() {
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0a6f66] px-7 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(10,111,102,0.25)] transition-all hover:bg-[#095454] cursor-pointer"
+                    disabled={consultSubmitting}
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0a6f66] px-7 text-[14px] font-semibold text-white shadow-[0_8px_20px_rgba(10,111,102,0.25)] transition-all hover:bg-[#095454] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                   >
-                    <span>{ui.modals.submitConsult}</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    {consultSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>{ui.modals.submittingBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{ui.modals.submitConsult}</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
@@ -565,6 +653,7 @@ export function InteractiveModals() {
                 type="button"
                 onClick={() => {
                   setAuthSubmitted(false);
+                  setAuthError(null);
                   closeAuthModal();
                 }}
                 aria-label="Close portal modal"
@@ -590,6 +679,7 @@ export function InteractiveModals() {
                   onClick={() => {
                     setAuthTab("login");
                     setAuthSubmitted(false);
+                    setAuthError(null);
                   }}
                   className={`rounded-full py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
                     authTab === "login"
@@ -604,6 +694,7 @@ export function InteractiveModals() {
                   onClick={() => {
                     setAuthTab("register");
                     setAuthSubmitted(false);
+                    setAuthError(null);
                   }}
                   className={`rounded-full py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
                     authTab === "register"
@@ -630,6 +721,7 @@ export function InteractiveModals() {
                     type="button"
                     onClick={() => {
                       setAuthSubmitted(false);
+                      setAuthError(null);
                       openConsultModal();
                     }}
                     className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0a6f66] px-6 text-[13.5px] font-semibold text-white cursor-pointer"
@@ -639,14 +731,7 @@ export function InteractiveModals() {
                   </button>
                 </div>
               ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!authIdentifier.trim()) return;
-                    setAuthSubmitted(true);
-                  }}
-                  className="space-y-4"
-                >
+                <form onSubmit={handleAuthSubmit} className="space-y-4">
                   <div>
                     <label className="mb-1.5 block text-[13px] font-semibold text-[#33475e]">
                       {ui.modals.authLabelId}
@@ -677,13 +762,30 @@ export function InteractiveModals() {
                       className="w-full rounded-xl border border-[#e3ecf5] bg-[#f8fbfe] px-3.5 py-2.5 text-[14px] text-[#102a43] outline-none focus:border-[#0fa396] focus:bg-white"
                     />
                   </div>
+                  {authError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border border-[#c93b3b]/30 bg-[#fff5f5] px-3.5 py-2.5 text-[12.5px] text-[#c93b3b]"
+                    >
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>{authError}</span>
+                    </div>
+                  )}
                   <button
                     type="submit"
-                    className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#0a6f66] text-[14px] font-semibold text-white transition-colors hover:bg-[#095454] cursor-pointer"
+                    disabled={authSubmitting}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0a6f66] text-[14px] font-semibold text-white transition-colors hover:bg-[#095454] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                   >
-                    {authTab === "login"
-                      ? ui.modals.authBtnLogin
-                      : ui.modals.authBtnReg}
+                    {authSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>{ui.modals.submittingBtn}</span>
+                      </>
+                    ) : authTab === "login" ? (
+                      ui.modals.authBtnLogin
+                    ) : (
+                      ui.modals.authBtnReg
+                    )}
                   </button>
                 </form>
               )}

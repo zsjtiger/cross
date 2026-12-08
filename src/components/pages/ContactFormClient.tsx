@@ -1,24 +1,47 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { useSiteContent } from "@/data/i18n";
+import { submitDemoRequest } from "@/lib/demo-requests";
 
 export function ContactFormClient() {
-  const { ui, isEn } = useSiteContent();
+  const { ui, isEn, lang } = useSiteContent();
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phoneOrEmail, setPhoneOrEmail] = useState("");
   const [topicOverride, setTopicOverride] = useState("");
   const [notes, setNotes] = useState("");
   const [sent, setSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const selectedTopic = topicOverride || ui.modals.topicOptions[0];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !company.trim() || !phoneOrEmail.trim()) return;
-    setSent(true);
+    if (!name.trim() || !company.trim() || !phoneOrEmail.trim() || isSubmitting) {
+      return;
+    }
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    const res = await submitDemoRequest({
+      name,
+      company,
+      contact: phoneOrEmail,
+      topic: selectedTopic,
+      notes,
+      source: "contact_page",
+      language: lang,
+    });
+
+    setIsSubmitting(false);
+    if (res.ok) {
+      setSent(true);
+    } else {
+      setSubmitError(ui.modals.submitError);
+    }
   };
 
   if (sent) {
@@ -50,6 +73,7 @@ export function ContactFormClient() {
           type="button"
           onClick={() => {
             setSent(false);
+            setSubmitError(null);
             setName("");
             setCompany("");
             setPhoneOrEmail("");
@@ -151,12 +175,32 @@ export function ContactFormClient() {
         />
       </div>
 
+      {submitError && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-[#c93b3b]/30 bg-[#fff5f5] px-4 py-3 text-[13px] text-[#c93b3b]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{submitError}</span>
+        </div>
+      )}
+
       <button
         type="submit"
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0a6f66] text-[15px] font-semibold text-white shadow-[0_10px_26px_rgba(10,111,102,0.24)] transition-all hover:bg-[#095454] cursor-pointer"
+        disabled={isSubmitting}
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0a6f66] text-[15px] font-semibold text-white shadow-[0_10px_26px_rgba(10,111,102,0.24)] transition-all hover:bg-[#095454] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
       >
-        <span>{ui.contactPage.submitBtn}</span>
-        <ArrowUpRight className="h-4 w-4" />
+        {isSubmitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            <span>{ui.modals.submittingBtn}</span>
+          </>
+        ) : (
+          <>
+            <span>{ui.contactPage.submitBtn}</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </>
+        )}
       </button>
     </form>
   );
