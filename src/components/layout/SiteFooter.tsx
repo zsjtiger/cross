@@ -6,6 +6,7 @@ import { ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
 import { CrossNowLogo } from "./CrossNowLogo";
 import { useSiteModals } from "./SiteModalContext";
 import { useSiteContent } from "@/data/i18n";
+import { withBasePath } from "@/lib/utils";
 
 export function SiteFooter() {
   const { openAuthModal, openConsultModal } = useSiteModals();
@@ -145,6 +146,33 @@ export function SiteFooter() {
             >
               {ui.footer.privacy}
             </Link>
+            <span className="text-white/20" aria-hidden="true">
+              |
+            </span>
+            <a
+              href={withBasePath("/llms.txt")}
+              className="hover:text-[#19c8b8] transition-colors"
+            >
+              llms.txt
+            </a>
+            <a
+              href={withBasePath("/llms-full.txt")}
+              className="hover:text-[#19c8b8] transition-colors"
+            >
+              llms-full.txt
+            </a>
+            <a
+              href={withBasePath("/entity.json")}
+              className="hover:text-[#19c8b8] transition-colors"
+            >
+              entity.json
+            </a>
+            <a
+              href={withBasePath("/sitemap.xml")}
+              className="hover:text-[#19c8b8] transition-colors"
+            >
+              sitemap.xml
+            </a>
           </div>
         </div>
       </div>
